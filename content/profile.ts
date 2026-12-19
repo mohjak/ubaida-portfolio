@@ -67,6 +67,8 @@ export type SkillGroup = {
 };
 
 export type Contact = {
+  /** One or two sentences inviting recruiters to get in touch. */
+  callToAction: string;
   /** Shown publicly and used for the `mailto:` link. */
   email: string;
   github: string;
@@ -187,6 +189,8 @@ export const profile: Profile = {
     { name: "Cloud", items: ["AWS", "Vercel"] },
   ],
   contact: {
+    callToAction:
+      "[Placeholder] I'm open to full-time roles and interesting collaborations. Email is the quickest way to reach me.",
     email: "ubaida@example.com",
     github: "https://github.com/example",
     linkedin: "https://www.linkedin.com/in/example",

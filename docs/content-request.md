@@ -28,6 +28,7 @@ For each project:
 - [ ] Grouped lists, e.g. Languages / Frameworks / Tools / Cloud
 
 ## Contact
+- [ ] A short call to action (1–2 sentences inviting people to get in touch)
 - [ ] Email address to show publicly
 - [ ] GitHub and LinkedIn URLs (and any others you want)
 - [ ] CV as a PDF
