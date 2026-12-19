@@ -65,4 +65,27 @@ describe("Home page", () => {
       expect(within(skills).getByRole("heading", { name: group.name })).toBeInTheDocument();
     }
   });
+
+  it("renders the Projects section from Profile content inside main", () => {
+    render(<Page />);
+    const projects = within(screen.getByRole("main")).getByRole("region", { name: "Projects" });
+    expect(within(projects).getAllByRole("article")).toHaveLength(profile.projects.length);
+  });
+
+  it("renders the Sections in spec order", () => {
+    render(<Page />);
+    const main = screen.getByRole("main");
+    const names = within(main)
+      .getAllByRole("region")
+      .map((region) => region.getAttribute("aria-labelledby"))
+      .map((id) => (id ? document.getElementById(id)?.textContent : null));
+    expect(names).toEqual([
+      profile.basics.name,
+      "About",
+      "Experience",
+      "Projects",
+      "Skills",
+      "Contact",
+    ]);
+  });
 });
