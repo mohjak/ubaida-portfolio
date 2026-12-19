@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { Project } from "@/content/profile";
-import { Projects } from "./projects";
+import { ProjectsSection } from "./projects-section";
 
 const both: Project = {
   name: "TaskFlow",
@@ -31,9 +31,9 @@ function card(name: string) {
   return screen.getByRole("article", { name });
 }
 
-describe("Projects", () => {
+describe("ProjectsSection", () => {
   it("renders every project as a card with screenshot, description and tech tags", () => {
-    render(<Projects projects={[both, repoOnly, demoOnly]} />);
+    render(<ProjectsSection projects={[both, repoOnly, demoOnly]} />);
 
     const region = screen.getByRole("region", { name: "Projects" });
     expect(region).toHaveAttribute("id", "projects");
@@ -52,7 +52,7 @@ describe("Projects", () => {
   });
 
   it("links to the repo and live demo when both exist", () => {
-    render(<Projects projects={[both]} />);
+    render(<ProjectsSection projects={[both]} />);
     const taskflow = card("TaskFlow");
 
     expect(within(taskflow).getByRole("link", { name: "TaskFlow source code" })).toHaveAttribute(
@@ -66,7 +66,7 @@ describe("Projects", () => {
   });
 
   it("hides the demo link when a project has no demo", () => {
-    render(<Projects projects={[repoOnly]} />);
+    render(<ProjectsSection projects={[repoOnly]} />);
     const budgetly = card("Budgetly");
 
     expect(within(budgetly).getAllByRole("link")).toHaveLength(1);
@@ -75,7 +75,7 @@ describe("Projects", () => {
   });
 
   it("hides the repo link when a project has no repo", () => {
-    render(<Projects projects={[demoOnly]} />);
+    render(<ProjectsSection projects={[demoOnly]} />);
     const vault = card("Snippet Vault");
 
     expect(within(vault).getAllByRole("link")).toHaveLength(1);
@@ -84,7 +84,7 @@ describe("Projects", () => {
   });
 
   it("opens external links in a new tab without leaking the opener", () => {
-    render(<Projects projects={[both]} />);
+    render(<ProjectsSection projects={[both]} />);
 
     const links = within(card("TaskFlow")).getAllByRole("link");
     expect(links).toHaveLength(2);

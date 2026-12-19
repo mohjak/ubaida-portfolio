@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { profile, type Project } from "@/content/profile";
+import type { Project } from "@/content/profile";
 import { Section } from "./section";
 
-type ProjectsProps = {
-  projects?: Project[];
+type ProjectsSectionProps = {
+  projects: Project[];
 };
 
 function slug(name: string) {
@@ -14,7 +14,7 @@ function slug(name: string) {
 }
 
 /** The Projects Section: a responsive grid of project cards. */
-export function Projects({ projects = profile.projects }: ProjectsProps) {
+export function ProjectsSection({ projects }: ProjectsSectionProps) {
   return (
     <Section id="projects" title="Projects">
       <ul className="grid gap-6 sm:grid-cols-2">

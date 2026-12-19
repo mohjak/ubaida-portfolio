@@ -1,16 +1,14 @@
 import Image from "next/image";
 import type { Basics } from "@/content/profile";
+import { ButtonLink, DownloadCvLink } from "./button-link";
 
-type HeroProps = {
+type HeroSectionProps = {
   basics: Basics;
   cvPath: string;
 };
 
-const ctaBase =
-  "inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500";
-
 /** Hero Section: who Ubaida is at a glance, plus the two calls to action. No nav anchor. */
-export function Hero({ basics, cvPath }: HeroProps) {
+export function HeroSection({ basics, cvPath }: HeroSectionProps) {
   return (
     <section
       aria-labelledby="hero-heading"
@@ -24,19 +22,10 @@ export function Hero({ basics, cvPath }: HeroProps) {
         <p className="text-zinc-600 dark:text-zinc-400">{basics.pitch}</p>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">{basics.location}</p>
         <div className="mt-3 flex flex-wrap gap-3">
-          <a
-            href="#contact"
-            className={`${ctaBase} bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300`}
-          >
+          <ButtonLink href="#contact" variant="primary">
             Contact me
-          </a>
-          <a
-            href={cvPath}
-            download
-            className={`${ctaBase} border border-zinc-200 hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-900`}
-          >
-            Download CV
-          </a>
+          </ButtonLink>
+          <DownloadCvLink cvPath={cvPath} variant="secondary" />
         </div>
       </div>
       <Image

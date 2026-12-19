@@ -32,9 +32,18 @@ describe("Home page", () => {
     }
   });
 
-  it("renders the Contact Section", () => {
+  it("renders the Contact Section from the Profile content", () => {
     render(<Page />);
-    expect(screen.getByRole("region", { name: "Contact" })).toBeInTheDocument();
+    const contact = screen.getByRole("region", { name: "Contact" });
+    expect(within(contact).getByText(profile.contact.callToAction)).toBeInTheDocument();
+    expect(within(contact).getByRole("link", { name: profile.contact.email })).toHaveAttribute(
+      "href",
+      `mailto:${profile.contact.email}`,
+    );
+    expect(within(contact).getByRole("link", { name: "GitHub" })).toHaveAttribute(
+      "href",
+      profile.contact.github,
+    );
   });
 
   it("points every Download CV link at the same profile CV file", () => {

@@ -1,12 +1,12 @@
 import type { About as AboutContent } from "@/content/profile";
 import { Section } from "./section";
 
-type AboutProps = {
+type AboutSectionProps = {
   about: AboutContent;
 };
 
 /** About Section (`#about`): the bio paragraphs. */
-export function About({ about }: AboutProps) {
+export function AboutSection({ about }: AboutSectionProps) {
   return (
     <Section id="about" title="About">
       <div className="flex flex-col gap-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
