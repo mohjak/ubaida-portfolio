@@ -46,4 +46,23 @@ describe("Home page", () => {
       expect(link).toHaveAttribute("download");
     }
   });
+
+  it("renders the Sections inside the main landmark", () => {
+    render(<Page />);
+    const main = screen.getByRole("main");
+    expect(within(main).getByRole("region", { name: "Experience" })).toBeInTheDocument();
+    expect(within(main).getByRole("region", { name: "Skills" })).toBeInTheDocument();
+  });
+
+  it("renders Experience and Skills from the Profile content", () => {
+    render(<Page />);
+    const experience = screen.getByRole("region", { name: "Experience" });
+    for (const role of profile.experience) {
+      expect(experience).toHaveTextContent(role.company);
+    }
+    const skills = screen.getByRole("region", { name: "Skills" });
+    for (const group of profile.skills) {
+      expect(within(skills).getByRole("heading", { name: group.name })).toBeInTheDocument();
+    }
+  });
 });

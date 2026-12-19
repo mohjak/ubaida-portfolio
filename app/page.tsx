@@ -1,6 +1,8 @@
 import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
+import { ExperienceSection } from "@/components/experience-section";
 import { Hero } from "@/components/hero";
+import { SkillsSection } from "@/components/skills-section";
 import { profile } from "@/content/profile";
 
 export default function Home() {
@@ -8,6 +10,8 @@ export default function Home() {
     <main>
       <Hero basics={profile.basics} cvPath={profile.cvPath} />
       <About about={profile.about} />
+      <ExperienceSection roles={profile.experience} />
+      <SkillsSection groups={profile.skills} />
       <Contact />
     </main>
   );
