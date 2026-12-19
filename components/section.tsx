@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import type { SectionId } from "@/lib/sections";
+import type { NavSectionId } from "@/lib/sections";
 
 type SectionProps = {
-  id: SectionId;
+  id: NavSectionId;
   title: string;
   children: ReactNode;
 };

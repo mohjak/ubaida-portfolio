@@ -11,4 +11,4 @@ export const NAV_SECTIONS = [
   { id: "contact", label: "Contact" },
 ] as const;
 
-export type SectionId = (typeof NAV_SECTIONS)[number]["id"];
+export type NavSectionId = (typeof NAV_SECTIONS)[number]["id"];
