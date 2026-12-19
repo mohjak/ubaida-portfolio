@@ -1,4 +1,5 @@
 import type { SkillGroup } from "@/content/profile";
+import { slug } from "@/lib/slug";
 import { Section } from "./section";
 
 type SkillsSectionProps = {
@@ -11,7 +12,7 @@ export function SkillsSection({ groups }: SkillsSectionProps) {
     <Section id="skills" title="Skills">
       <div className="grid gap-8 sm:grid-cols-2">
         {groups.map((group) => {
-          const headingId = `skills-${group.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+          const headingId = `skills-${slug(group.name)}`;
           return (
             <div key={group.name}>
               <h3 id={headingId} className="mb-3 text-lg font-semibold">

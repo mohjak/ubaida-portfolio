@@ -1,17 +1,11 @@
 import Image from "next/image";
 import type { Project } from "@/content/profile";
+import { slug } from "@/lib/slug";
 import { Section } from "./section";
 
 type ProjectsSectionProps = {
   projects: Project[];
 };
-
-function slug(name: string) {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
 
 /** The Projects Section: a responsive grid of project cards. */
 export function ProjectsSection({ projects }: ProjectsSectionProps) {
