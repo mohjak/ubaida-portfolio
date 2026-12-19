@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { profile, type Profile } from "./profile";
+import { profile, type Profile, type YearMonth } from "./profile";
 
 /** Collects every string in the object with its path, so empty ones can be reported by name. */
 function stringsIn(value: unknown, path = "profile"): Array<[string, string]> {
@@ -74,12 +74,39 @@ describe("profile", () => {
     }
   });
 
-  it("marks placeholder content as placeholder", () => {
-    // Guards against shipping placeholder text with the flag switched off.
-    if (!profile.isPlaceholder) {
-      expect(stringsIn(profile).filter(([, s]) => s.includes("[Placeholder]"))).toEqual([]);
-    } else {
-      expect(profile.basics.name).toMatch(/placeholder/i);
+  it("only types zero-padded months as YearMonth", () => {
+    expectTypeOf<"2023-04">().toExtend<YearMonth>();
+    expectTypeOf<"2023-4">().not.toExtend<YearMonth>();
+    expectTypeOf<"2023-13">().not.toExtend<YearMonth>();
+  });
+
+  it("writes every month as zero-padded YYYY-MM", () => {
+    const months = profile.experience.flatMap((role) =>
+      role.end === "present" ? [role.start] : [role.start, role.end],
+    );
+    for (const month of months) {
+      expect(month).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
     }
   });
+
+  // Placeholder content must never ship by accident (GLOSSARY.md).
+  const PLACEHOLDER_MARKER = /placeholder/i;
+  /** Fields whose format can't carry a marker (validated elsewhere). */
+  const UNMARKABLE = /^profile\.experience\[\d+\]\.(start|end)$/;
+
+  if (profile.isPlaceholder) {
+    it("marks every piece of Placeholder content as placeholder", () => {
+      const unmarked = stringsIn(profile)
+        .filter(([path, s]) => !UNMARKABLE.test(path) && !PLACEHOLDER_MARKER.test(s))
+        .map(([path]) => path);
+      expect(unmarked).toEqual([]);
+    });
+  } else {
+    it("contains no placeholder marker once isPlaceholder is false", () => {
+      const leftovers = stringsIn(profile)
+        .filter(([, s]) => PLACEHOLDER_MARKER.test(s))
+        .map(([path]) => path);
+      expect(leftovers).toEqual([]);
+    });
+  }
 });

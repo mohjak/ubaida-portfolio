@@ -5,8 +5,10 @@
  * Fields mirror docs/content-request.md.
  */
 
-/** A month in `YYYY-MM` form, e.g. `"2023-04"`. */
-export type YearMonth = `${number}-${number}`;
+type Month = "01" | "02" | "03" | "04" | "05" | "06" | "07" | "08" | "09" | "10" | "11" | "12";
+
+/** A month in zero-padded `YYYY-MM` form, e.g. `"2023-04"` (not `"2023-4"`). */
+export type YearMonth = `${number}-${Month}`;
 
 /** An image served from `public/`. `src` is a root-relative path like `/images/photo.jpg`. */
 export type ImageRef = {
@@ -103,9 +105,9 @@ export const profile: Profile = {
   isPlaceholder: true,
   basics: {
     name: "Ubaida (Placeholder)",
-    headline: "Full-stack Software Engineer",
+    headline: "[Placeholder] Full-stack Software Engineer",
     pitch: "[Placeholder] I build fast, accessible web apps that teams enjoy maintaining.",
-    location: "Remote",
+    location: "[Placeholder] Remote",
     photo: {
       src: "/placeholder/photo.svg",
       alt: "Placeholder portrait of Ubaida",
@@ -121,7 +123,7 @@ export const profile: Profile = {
   experience: [
     {
       company: "[Placeholder] Acme Corp",
-      title: "Software Engineer",
+      title: "[Placeholder] Software Engineer",
       start: "2023-03",
       end: "present",
       highlights: [
@@ -132,7 +134,7 @@ export const profile: Profile = {
     },
     {
       company: "[Placeholder] Globex",
-      title: "Junior Developer",
+      title: "[Placeholder] Junior Developer",
       start: "2021-06",
       end: "2023-02",
       highlights: [
@@ -146,10 +148,10 @@ export const profile: Profile = {
       name: "[Placeholder] TaskFlow",
       description:
         "[Placeholder] A keyboard-first task manager with offline sync and real-time collaboration.",
-      tech: ["TypeScript", "Next.js", "PostgreSQL"],
+      tech: ["[Placeholder] TypeScript", "[Placeholder] Next.js", "[Placeholder] PostgreSQL"],
       links: {
-        repo: "https://github.com/example/taskflow",
-        demo: "https://taskflow.example.com",
+        repo: "https://github.com/placeholder/taskflow",
+        demo: "https://taskflow.placeholder.example.com",
       },
       screenshot: {
         src: "/placeholder/project.svg",
@@ -160,9 +162,9 @@ export const profile: Profile = {
       name: "[Placeholder] Budgetly",
       description:
         "[Placeholder] A personal finance tracker that categorises bank exports automatically.",
-      tech: ["React", "Node.js", "SQLite"],
+      tech: ["[Placeholder] React", "[Placeholder] Node.js", "[Placeholder] SQLite"],
       links: {
-        repo: "https://github.com/example/budgetly",
+        repo: "https://github.com/placeholder/budgetly",
       },
       screenshot: {
         src: "/placeholder/project.svg",
@@ -172,9 +174,9 @@ export const profile: Profile = {
     {
       name: "[Placeholder] Snippet Vault",
       description: "[Placeholder] A CLI and web app for saving and searching code snippets.",
-      tech: ["Go", "SvelteKit"],
+      tech: ["[Placeholder] Go", "[Placeholder] SvelteKit"],
       links: {
-        demo: "https://snippets.example.com",
+        demo: "https://snippets.placeholder.example.com",
       },
       screenshot: {
         src: "/placeholder/project.svg",
@@ -183,17 +185,41 @@ export const profile: Profile = {
     },
   ],
   skills: [
-    { name: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL"] },
-    { name: "Frameworks", items: ["React", "Next.js", "Node.js", "Tailwind CSS"] },
-    { name: "Tools", items: ["Git", "Docker", "Vitest", "GitHub Actions"] },
-    { name: "Cloud", items: ["AWS", "Vercel"] },
+    {
+      name: "[Placeholder] Languages",
+      items: [
+        "[Placeholder] TypeScript",
+        "[Placeholder] JavaScript",
+        "[Placeholder] Python",
+        "[Placeholder] SQL",
+      ],
+    },
+    {
+      name: "[Placeholder] Frameworks",
+      items: [
+        "[Placeholder] React",
+        "[Placeholder] Next.js",
+        "[Placeholder] Node.js",
+        "[Placeholder] Tailwind CSS",
+      ],
+    },
+    {
+      name: "[Placeholder] Tools",
+      items: [
+        "[Placeholder] Git",
+        "[Placeholder] Docker",
+        "[Placeholder] Vitest",
+        "[Placeholder] GitHub Actions",
+      ],
+    },
+    { name: "[Placeholder] Cloud", items: ["[Placeholder] AWS", "[Placeholder] Vercel"] },
   ],
   contact: {
     callToAction:
       "[Placeholder] I'm open to full-time roles and interesting collaborations. Email is the quickest way to reach me.",
-    email: "ubaida@example.com",
-    github: "https://github.com/example",
-    linkedin: "https://www.linkedin.com/in/example",
+    email: "placeholder@example.com",
+    github: "https://github.com/placeholder",
+    linkedin: "https://www.linkedin.com/in/placeholder",
     other: [],
   },
   cvPath: "/placeholder/cv.pdf",
