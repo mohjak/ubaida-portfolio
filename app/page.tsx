@@ -1,3 +1,9 @@
+import { Contact } from "@/components/contact";
+
 export default function Home() {
-  return <main />;
+  return (
+    <main>
+      <Contact />
+    </main>
+  );
 }
