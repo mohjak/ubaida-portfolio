@@ -9,6 +9,6 @@ export default defineConfig({
     globals: false,
     setupFiles: ["./test/setup.ts"],
     include: ["**/*.test.{ts,tsx}"],
-    exclude: ["node_modules/**", ".next/**", "out/**"],
+    exclude: ["**/node_modules/**", ".next/**", "out/**", ".claude/**"],
   },
 });
